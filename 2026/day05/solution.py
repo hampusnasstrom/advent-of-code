@@ -27,9 +27,9 @@ def traverse(inputs: {int}, already_found: {int}, n_buttons: int=-1) -> {int}:
     outputs = set()
     for button, input in product(compiled_buttons, inputs):
         output = button(input)
-        if output < 1e4 and output not in already_found:
+        if output < 10000 and output not in already_found:
             outputs.add(output)
-    if len(outputs) and n_buttons - 1:
+    if outputs and n_buttons - 1:
         return traverse(outputs, already_found | outputs, n_buttons - 1)
     return already_found | outputs
 
