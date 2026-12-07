@@ -34,7 +34,7 @@ def traverse(inputs: {int}, already_found: {int}, n_buttons: int=-1) -> {int}:
     return already_found | outputs
 
 # PART 1
-print(sum(traverse({0}, set(), 3)))
+print(sum(traverse({0}, {0}, 3)))
 
 # PART 2
-print(sum(traverse({0}, set())))
+print(sum(traverse({0}, {0})))
