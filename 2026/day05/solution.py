@@ -1,5 +1,5 @@
 import re
-from itertools import chain, product
+from itertools import product
 
 with open('input.txt') as f:
     buttons = f.read().split()
@@ -20,19 +20,20 @@ def compile_button(button: str):
     else:
         raise ValueError(f'Button {button} of unknown type')
 
-def apply(buttons, input=0):
-    output = buttons[0](input)
-    if output > 9999:
-        return input 
-    if len(buttons) > 1:
-        return apply(buttons[1:], output)
-    else:
-        return output
-
 compiled = {compile_button(button) for button in buttons}
 
-# test_buttons = '[9] [*9] [/2] [1->9] [oct] [bksp]'.split()
-# compiled_test_buttons = {compile_button(button) for button in test_buttons}
+def traverse(inputs, numbers, n_buttons=-1):
+    outputs = set()
+    for button, input in product(compiled, inputs):
+        output = button(input)
+        if output < 1e4 and output not in numbers:
+            outputs.add(output)
+    if len(outputs) and n_buttons - 1:
+        return traverse(outputs, numbers | outputs, n_buttons - 1)
+    return numbers | outputs
 
 # PART 1
-print(sum({apply(ps) for ps in chain(*[product(compiled, repeat=i+1) for i in range(3)])}))
+print(sum(traverse({0}, set(), 3)))
+
+# PART 2
+print(sum(traverse({0}, set())))
