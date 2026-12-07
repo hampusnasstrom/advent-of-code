@@ -1,10 +1,11 @@
 import re
+from collections.abc import Callable, Iterable
 from itertools import product
 
 with open('input.txt') as f:
     buttons = f.read().split()
 
-def compile_button(button: str):
+def compile_button(button: str) -> Callable[[int], int]:
     if button == '[bksp]':
         return lambda input: int(str(input)[:-1] or 0)
     elif button == '[oct]':
@@ -22,7 +23,7 @@ def compile_button(button: str):
 
 compiled = {compile_button(button) for button in buttons}
 
-def traverse(inputs, numbers, n_buttons=-1):
+def traverse(inputs: Iterable[int], numbers: Iterable[int], n_buttons: int=-1) -> {int}:
     outputs = set()
     for button, input in product(compiled, inputs):
         output = button(input)
