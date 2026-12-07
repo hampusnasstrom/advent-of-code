@@ -1,5 +1,5 @@
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from itertools import product
 
 with open('input.txt') as f:
@@ -21,17 +21,17 @@ def compile_button(button: str) -> Callable[[int], int]:
     else:
         raise ValueError(f'Button {button} of unknown type')
 
-compiled = {compile_button(button) for button in buttons}
+compiled_buttons = {compile_button(button) for button in buttons}
 
-def traverse(inputs: Iterable[int], numbers: Iterable[int], n_buttons: int=-1) -> {int}:
+def traverse(inputs: {int}, already_found: {int}, n_buttons: int=-1) -> {int}:
     outputs = set()
-    for button, input in product(compiled, inputs):
+    for button, input in product(compiled_buttons, inputs):
         output = button(input)
-        if output < 1e4 and output not in numbers:
+        if output < 1e4 and output not in already_found:
             outputs.add(output)
     if len(outputs) and n_buttons - 1:
-        return traverse(outputs, numbers | outputs, n_buttons - 1)
-    return numbers | outputs
+        return traverse(outputs, already_found | outputs, n_buttons - 1)
+    return already_found | outputs
 
 # PART 1
 print(sum(traverse({0}, set(), 3)))
